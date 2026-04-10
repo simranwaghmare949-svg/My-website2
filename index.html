@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Building A Line Following Robot Using Arduino | LeeCuriosity (Exact Clone with Full Images)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      color: #111827;
+      line-height: 1.55;
+    }
+    .blog-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0.5rem 0 1rem 0;
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-top: 2.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      /* border-bottom: 3px solid #eef2ff; */
+      color: #0f2b3d;
+    }
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.75rem 0;
+      color: #1e293b;
+    }
+    p {
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+      color: #1f2a3e;
+    }
+    a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    
+    /* Image styling */
+    .exact-image {
+      width: 100%;
+      border-radius: 1.2rem;
+      margin: 1rem 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      display: block;
+    }
+    .img-caption {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: -0.5rem;
+      margin-bottom: 1rem;
+    }
+    .image-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.2rem 0;
+    }
+    .grid-item {
+      flex: 1;
+      min-width: 240px;
+      background: #fafcff;
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 1px solid #eef2ff;
+    }
+    .grid-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .grid-label {
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      background: white;
+     border-top: 1px solid #eef2ff; 
+    }
+    .parts-grid {
+      background: #fafcff;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.8rem;
+      margin: 1.5rem 0;
+      border: 1px solid #e9edf2;
+    }
+    .parts-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .parts-list li {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.98rem;
+      border-bottom: 1px dashed #eef2f6;
+      padding-bottom: 0.5rem;
+    }
+    .parts-list li i {
+      width: 28px;
+      color: #3b82f6;
+    }
+    .amazon-badge {
+      background: #fef3c7;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 30px;
+      color: #b45309;
+      font-weight: 500;
+      margin-left: 6px;
+    }
+    .affiliate-note {
+      background: #fffbeb;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1rem;
+      font-size: 0.85rem;
+      border-left: 5px solid #f59e0b;
+      margin: 1rem 0;
+    }
+    .video-wrapper {
+      margin: 2rem 0;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.2);
+      background: #000;
+    }
+    .video-wrapper iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border: 0;
+    }
+    .code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.2rem;
+      border-radius: 1rem;
+      overflow-x: auto;
+      font-family: 'SF Mono', 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      margin: 1.5rem 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .pro-tip {
+      background: #eef2ff;
+      border-left: 5px solid #2563eb;
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      margin: 1rem 0;
+    }
+    .starter-kits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .kit-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1rem;
+      flex: 1 1 210px;
+    }
+    .btn-amazon {
+      display: inline-block;
+      background: #ff9900;
+      color: #232f3e;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .comment-placeholder {
+      background: #f9fafb;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      text-align: center;
+      margin-top: 2rem;
+      border: 1px solid #eef2f6;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #5b6e8c;
+      border-top: 1px solid #eef2f6;
+      padding-top: 2rem;
+    }
+    .toc {
+      background: #fafcff;
+      padding: 1rem 1.5rem;
+      border-radius: 1rem;
+      margin: 1.5rem 0;
+      border: 1px solid #eef2ff;
+    }
+    
+    .site-header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .logo:hover {
+      text-decoration: underline;
+    }
+.nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-menu li a {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: black;
+      padding: 12px 20px;
+      transition: all 0.3s ease;
+      }
+    .nav-menu li a:hover {
+      cursor: pointer;
+      color: black;
+      border-radius: 10px;
+      background-color: #00a8c6; /* blue */
+     }
+
+    /* ========== RESPONSIVE STYLES (ADDED WITHOUT CHANGING ORIGINAL CODE) ========== */
+    
+    /* Make all images responsive */
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    
+    /* Responsive adjustments for different screen sizes */
+    @media (max-width: 768px) {
+      .blog-container {
+        padding: 1rem;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .logo {
+        margin-left: 0 !important;
+      }
+      
+      .nav-menu {
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      
+      .nav-menu li {
+        margin-left: 0 !important;
+      }
+      
+      .nav-menu li a {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+      }
+      
+      /* Make lists responsive */
+      ul li, ol li, .parts-list-exact li {
+        margin-left: 5% !important;
+        word-break: break-word;
+      }
+      
+      /* Code block responsive */
+      .code-block {
+        font-size: 0.7rem;
+        padding: 0.8rem;
+        overflow-x: auto;
+      }
+      
+      .code-block pre {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+      
+      /* Make all paragraphs and text elements responsive */
+      p, [style*="font-size: 20px"] {
+        font-size: 1rem !important;
+      }
+      
+      /* Hero image margin fix */
+      .blog-container > img:first-of-type {
+        margin-left: 0 !important;
+        width: 100%;
+      }
+      
+      /* Step images */
+      #step1 img, #step2 img, #step3 img, #step4 img, #step5 img {
+        width: 100%;
+        height: auto;
+      }
+    }
+    
+    /* Small mobile devices */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.5rem;
+      }
+      
+      h2 {
+        font-size: 1.3rem;
+      }
+      
+      .blog-container {
+        padding: 0.75rem;
+      }
+      
+      .nav-menu {
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+      
+      .nav-menu li a {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+      }
+      
+      .code-block pre {
+        font-size: 0.65rem;
+      }
+      
+      /* Adjust list indentation */
+      ul li, ol li {
+        margin-left: 2% !important;
+      }
+    }
+    
+    /* Tablet devices */
+    @media (min-width: 769px) and (max-width: 1024px) {
+      .blog-container {
+        padding: 1.5rem;
+      }
+      
+      .logo {
+        margin-left: 0 !important;
+      }
+      
+      .nav-menu li {
+        margin-left: 0 !important;
+      }
+    }
+    
+    /* Ensure video wrapper is fully responsive */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    
+    .video-wrapper iframe {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+    
+    /* Make affiliate links wrap on mobile */
+    @media (max-width: 600px) {
+      .affiliate-link, .amazon-link u {
+        font-size: 0.8rem !important;
+        word-break: break-all;
+      }
+      
+      .parts-list-exact li {
+        flex-wrap: wrap;
+      }
+    }
+    
+    /* Preserve original list styling */
+    .parts-list-exact {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .parts-list-exact li {
+      margin-bottom: 0.8rem;
+      line-height: 1.5;
+    }
+    
+    .part-name {
+      font-weight: 600;
+    }
+    
+    .affiliate-link {
+      color: #2563eb;
+      text-decoration: none;
+    }
+    
+    .amazon-link u {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+<div class="blog-container">
+  <div class="site-header">
+    <a href="#" class="logo" style="font-size: 30px; font-weight: bold; margin-left: -20%;"><img src="https://www.webotricks.com/storage/app/public/company/2024-03-07-65e9706165909.webp" style="width: auto; height: 40px;"></a>
+     <ul class="nav-menu">
+      <li style="margin-left: -30%; font-weight: bold;"><a href="#">Project</a></li>
+      <li><a href="#">Ardiuno</a></li>
+      <li><a href="#">Raspberry Pi</a></li>
+      <li><a href="#">Rewiews</a></li>
+       <li><a href="#">Search</a></li>
+    </ul>
+  </div>
+  
+
+  <!-- <p><span style="font-size: 20px; color: darkgray;">Electronics Project/Ardiuno Project</span></p> -->
+  <h2 style="font-size: 35.5px;">3D Printed Wireless Joystick Controlled Animatronic Eyes</h2>
+
+
+  <!-- EXACT HERO IMAGE: LINE FOLLOWER ROBOT with realistic robot illustration -->
+  <img src="image/iot3d1.jpeg" style="border-radius: 15px; margin-left: -3%;">
+      <!-- <center><p style="font: 14px;">Line-Following-Robort</p></center> -->
+       <p style="font-size: 20px; margin-top: 2%;">In this project, we’re going to be making a set of wirelessly controlled animatronic eyes. I’ve been wanting to do this project for a while, so when Quantum Integration launched their new Motor & Servo Driver board, this project immediately came to mind. Their new board is based on the PCA9685 driver chip, so you can also build a similar setup using an ESP32 or Arduino if you’d like.</p>
+        <p style="font-size: 20px; margin-top: 3%;">Here’s my video of the build, read on for the write-up:</p>
+       
+<!-- VIDEO EMBED -->
+  <div class="video-wrapper">
+    
+   <iframe width="560" height="315" src="https://youtu.be/eqPu9ge4Cxs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+   
+
+  <!-- PARTS SECTION WITH EXACT COMPONENT IMAGES -->
+  <div id="parts" class="parts-section">
+    <h2>What You Need For This Project</h2>
+   
+    
+     <ul>
+      
+      <li style="font-size: 20px; margin-left: 5%; margin-top: 2%;"><span class="part-name">Micro Servo</span> <a href="https://www.webotricks.com/product/mg90-servo-motors-180-degree-rotation-ldyBkN">https://www.webotricks.com/product/mg90-servo-motors-180-degree-rotation-ldyBkN"</a></li>
+      <!-- <li style="font-size: 20px; margin-left: 5%;"><span class="part-name">L293D Motor Driver Module:</span> <a href="https://www.webotricks.com/product/4-channel-relay-module-5v-IbesOW" class="affiliate-link" target="_blank" rel="nofollow">https://amzn.to/4lPHFE4</a></li> -->
+      <li style="font-size: 20px; margin-left: 5%; margin-top: 2%;"><span class="part-name">Breadboard Jumpers:</span> <a href="https://www.webotricks.com/product/jumper-wires-20cm-40-pieces-pack-xsuQmQ" class="affiliate-link" target="_blank" rel="nofollow">https://www.webotricks.com/product/jumper-wires-20cm-40-pieces-pack-xsuQmQ</a></li>
+      <!-- <h3>Equipment Used</h3> -->
+       <p style="font-size: 20px; margin-top: 5%;">Some of the above parts are affiliate links. By purchasing products through the above links, you’ll be supporting this channel, with no additional cost to you.</p>
+
+      
+      <!-- STEP 1: MOTORS with exact image -->
+  <div id="step1">
+    <h2>Designing & Printing The Animatronic Eye Components</h2>
+    <p style="font-size: 20px;">I started out by drawing up a 3D model in Fusion 360. I knew roughly what I wanted the final set of eyes to look like, but naturally had to make a few tweaks along the way.</p>
+    <img src="image/iot3d2.webp"/>
+      <p style="font-size: 20px; margin-top: 3%;">I wanted the eyes to be able to move left and right as well as up and down, so I needed two servos for each of them. I also wanted to have eyelids that could blink, and in future maybe wink independently, so I needed another two servos for those movements as well. At the centre of each eyeball is a small brass universal joint and I’m going to use some cotton thread to connect each eyeball to the servos rather than using solid pushrods.</p>
+     <p style="font-size: 20px; margin-top: 3%;">I had to go through a couple of trial prints to see what tolerances and clearances worked well. My first set of eyeballs was too big and got caught on the eyelids, but making them too small also left large weird looking gaps between the eyes and the eyelids, so that was also no good.</p>
+    <p style="font-size: 20px; margin-top: 3%;">I also had to split the base to allow the screws that hold the eyelids to be installed so close together.</p>
+    <p style="font-size: 20px; margin-top: 3%;">But eventually, I had a set of 3D prints that could be assembled into a working set of eyes.</p>
+  <img src="image/iot3d3.webp"/>
+  <p style="font-size: 20px; margin-top: 3%;">If you’d like to 3D print your own eyes, the 3D model files for my projects are now available to my Patrons on Patreon or on my Etsy store.</p>
+</div>
+
+  <!-- STEP 2: PRINTING BASE with 3D printed chassis image -->
+  <div id="step2">
+    <h2>Assembling The Eye Components</h2>
+    <p style="font-size: 20px; margin-top: 3%;">To assemble the eyes, we just need two small universal joints for 3mm shafts and some M2 screws and nuts.</p>
+    <!-- <img class="exact-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 880 320'%3E%3Crect width='880' height='320' fill='%23cbd5e1'/%3E%3Crect x='120' y='40' width='640' height='180' fill='%239ca3af' rx='15'/%3E%3Crect x='180' y='80' width='60' height='40' fill='%236b7283'/%3E%3Crect x='260' y='80' width='60' height='40' fill='%236b7283'/%3E%3Crect x='340' y='80' width='60' height='40' fill='%236b7283'/%3E%3Crect x='420' y='80' width='60' height='40' fill='%236b7283'/%3E%3Ctext x='440' y='260' fill='%231e293b' font-size='18' font-weight='bold' text-anchor='middle'%3E3D Printed Chassis - Fusion 360 Design%3C/text%3E%3Ctext x='440' y='295' fill='%233b82f6' font-size='14' text-anchor='middle'%3E👉 Download STL file on Cults3D%3C/text%3E%3C/svg%3E"
+         alt="3D printed robot chassis base"> -->
+      <img src="image/iot3d4.jpeg"/>
+      <p style="font-size: 20px; margin-top: 3%;">These are the ones that were locally available for me. I’ve linked very similar ones in the parts list, but you might need to make some minor adjustments to fit the ones that are available to you. You’ll also some cotton thread or thin string to connect the eyeballs to the servos.</p>
+       <P style="font-size: 20px; margin-top: 3%;">Let’s start by adding the thread to the eyeballs. We just need to glue a 10cm length of thread to four opposing inside edges of each eyeball. The eyeballs are round and don’t have any holes in them, so it doesn’t matter which four locations you choose, as long as they are equally spaced. I used a drop of superglue on the end of each length of thread.</P>
+      
+      <img src="image/iot3d5.jpeg"/>
+       <p style="font-size: 20px; margin-top: 3%;">We can then press the universal joints into the 3D printed bases. Mine are a tight fit, but if yours are a bit loose you can secure them with a little bit of glue as well. Just make sure that you don’t get glue in the universal joint’s pins or it’ll lock up.</p>
+    
+  <!-- STEP 3: ARDUINO MOUNTING -->
+  <img src="image/iot3d6.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">Then we can push each of the eyeballs onto the universal joints as well.</p>
+  
+  
+  <img src="image/iot3d7.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">Now let’s add our eyelids. These pivot around some M2 screws in the holder on either side of each eye. Prepare the base by screwing these M2 screws into each side, with just one or two turns of thread exposed on the inside.</p>
+  <img src="image/iot3d8.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">A 3D printed pushrod is then going to be connected between each eyelid and the servo behind it to open and close it. The top pushrod is the longer one with a small extension on it to connect to the bottom pushrod.</p>
+  <img src="image/iot3d9.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">The screws need to be adjusted a bit, you want them tight enough that they hold the components in place, but still allow free movement. You might need to iteratively tighten or loosen them to get them right.</p>
+  
+  <img src="image/iot3d10.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">Place the set of eyelids between the screws on the base and slowly tighten them until the eyelids are held in place. Make sure that the screws don’t protrude too far on the inside of the eyelids and touch the eyeballs.</p>
+  <img src="image/iot3d11.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">The pushrod should be free and easy to gently push and pull to open and close the eyelids.</p>
+  <img src="image/iot3d12.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">Once we have our eyes and eyelids assembled, we can add our servos. I’m using 6 micro servos, three for each eye. </p>
+  <p style="font-size: 20px; margin-top: 3%;">These are just glued into place on their supporting faces as they’re shown in the model. Install the servos on both base assemblies with the second eye being a mirror image of the first.</p>
+  <img src="image/iot3d13.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">Lastly, tie the cotton thread to your two front servos. This was quite a fiddly job – make sure that you tie them off so that there is a bit of tension on the eye to stop it from wobbling. Also, don’t screw the white control arms onto the servos yet as you might need to adjust them once the servos are powered and centred.</p>
+  <img src="image/iot3d14.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">With that done, the eyes are now complete and are ready to add the electronics to.</p>
+  <h2>Connecting The Electronics</h2>
+ <p style="font-size: 20px; margin-top: 3%;">As I’m using the Quantum Integration system, I need a build base to wirelessly control the eyes and I’m going to use one of their four new DIY kits, the Motor and Servo Driver to drive the servos.</p>
+  <img src="image/iot3d15.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">The Motor & Servo driver board allows you to control up to 8 servos and 4 motors with the I2C interface on your builder base, so it’s perfect for the 6 servos used in our project. The boards come as a kit with all of the surface-mounted components pre-soldered, you just need to add the through-hole ones..</p>
+  <img src="image/iot3d16.jpeg"/>
+  
+  <p style="font-size: 20px; margin-top: 3%;">Once the board is assembled, we can pair up the driver and builder base and plug in our servos. As I mentioned earlier, the driver uses the I2C interface, so we just need to make connections between the 5V, GND, SCL and SDA pins on each. The builder base is going to get its power through the servo driver board, so we only need to supply power to the driver board, which we do through the 5V and GND pins on the left of the board.</p>
+  <p style="font-size: 20px; margin-top: 3%; font-style: italic;">Note: You don’t actually need the jumper between 5V and VM that I’ve used as the servos are powered through the 5V supply. VM only supplies power for the DC motor outputs.</p>
+  
+  <img src="image/iot3d17.jpeg"/>
+  <p style="font-size: 20px; margin-top: 3%;">Then just plug the servos into the driver board and we can then move on to programming it. I’ve connected the servos on outputs 1-6 as below:</p>
+  
+  
+  
+  
+    </div>
+    
+  </div>
+
+  <!-- STEP 4: WIRING MOTORS - -->
+ <div id="step4">
+    
+    <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+      <li style="font-size: 20px; margin-top: 2%;">1 – Left Eye – Left Right</li>
+      <li style="font-size: 20px; margin-top: 2%;">2 – Left Eye – Up Down</li>
+      <li style="font-size: 20px; margin-top: 2%;">3 –  Left Eye – Blink</li>
+      <li style="font-size: 20px; margin-top: 2%;">4 – Right Eye – Left Right</li>
+      <li style="font-size: 20px; margin-top: 2%;">5 – Right Eye – Up Down</li>
+      <li style="font-size: 20px; margin-top: 2%;">6 – Right Eye – Blink</li>
+    
+    </ul>
+    <img src="image/iot3d18.jpeg"/>
+    <h2>Creating The App and Firmware</h2>
+    <p style="font-size: 20px; margin-top: 3%;">Now let’s log into our Q-Server and have a look at the App to control the eyes.</p>
+   <img src="image/iot3d19.jpeg"/>
+   <p style="font-size: 20px; margin-top: 3%;">We’d got two joystick inputs on the left, one for the left stick and one for the right stick. The x and y axis on the left stick will control the eye movement and the button on the right stick will control the blinking.</p> 
+  <p style="font-size: 20px; margin-top: 3%;">These then feed into the three controls on our web dashboard, so that we can control the eyes from the web interface as well. We have two analogue sliders, one for the left and right movement and one for the up and down movement, and then a button to blink.</p>
+   <p style="font-size: 20px; margin-top: 3%;">The web controls then feed into some ranging blocks which set directions and travel limits for the servos and then finally feed into each of the six servos on the right. So we have the left and right movement servos at the top, the up and down movement servos in the middle and the blinking servos at the bottom.</p>
+   <p style="font-size: 20px; margin-top: 3%;">Lastly, before we run the app, we need to create our builder base firmware to tell the builder base which servo is connected to which driver output. These are identified by a channel number for each servo object as follows:</p>
+  
+   <ul>
+    <li style="font-size: 20px;">Servo 1 – Channel 3</li>
+    <li style="font-size: 20px;">Servo 2 – Channel 2</li>
+    <li style="font-size: 20px;">Servo 3 – Channel 1</li>
+    <li style="font-size: 20px;">Servo 4 – Channel 0</li>
+    <li style="font-size: 20px;">Servo 5 – Channel 15</li>
+    <li style="font-size: 20px;">Servo 6 – Channel 14</li>
+   </ul>
+  <img src="image/iot3d21.jpeg" style="margin-top: 3%;"/>
+ <p style="font-size: 20px; margin-top: 3%;">I started out by only enabling a single eye to test the App and firmware. It looked like the eye movement was set up nicely and the blinking worked well too.</p>
+   <img src="image/iot3d22.jpeg"/>
+ <p style="font-size: 20px; margin-top: 3%;">We can now finish off the build by screwing the two bases together and marking the eyeballs with a pupil using a black Sharpie. If you’ve printed the eyeballs with the back surface on the print bed then the concentric circles of each layer can be used as a guide for marking the pupils.</p>
+ <img src="image/iot3d23.jpeg"/>
+ <img src="image/iot3d24.jpeg" style="margin-top: 3%;"/>
+ <h2>The Completed Eyes & Final Thoughts</h2>
+ <img src="image/iot3d25.jpeg">
+ <p style="font-size: 20px; margin-top: 3%;">Overall I’m quite impressed with how well these animatronic eyes turned out. The blinking works better than I expected it, and the cotton thread to the eyes holds up really well as a cheaper alternative to solid pushrods. I definitely think that solid pushrods are a more robust solution, but these work perfectly for a short term solution.  </p>
+ </div>
+
+  
+
+  <footer>
+    <p>© 2025 LeeCuriosity — Building A Line Following Robot Using Arduino. Complete tutorial with exact images, wiring diagrams, and full assembly guide. 🤖 Build your own autonomous robot today!</p>
+  </footer>
+</div>
+</body>
+</html>
